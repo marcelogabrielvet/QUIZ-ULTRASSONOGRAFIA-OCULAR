@@ -176,9 +176,7 @@
     quiz = q;
     $('titulo').textContent = 'Diagnóstico por Imagem';
     $('subtitulo').textContent = q.subtitulo;
-    // Prazo definido pelo professor: liberado até 02/12/2026 23:59 (horário de Brasília). Depois disso, encerra.
-    var PRAZO_FIM = new Date('2026-12-02T23:59:59-03:00').getTime();
-    if (Date.now() > PRAZO_FIM) return show('tela-fechado');
+    // O prazo é controlado pelo servidor (Apps Script). Se o quiz estiver encerrado, o servidor retorna aberto=false.
     if (!q.aberto) return show('tela-fechado');
     var prog = null; try { prog = JSON.parse(localStorage.getItem(KEY)||'null'); } catch(e){}
     if (prog && prog.aluno && prog.aluno.nome){
